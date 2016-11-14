@@ -19,3 +19,8 @@ At some point our migrations stop working (on execute `heroku run rails db:migra
 
 ***
 We have to reset the database if we create our models from scratch. This must be done from the web because it can't be done from command on c9 and then execute the migrations
+
+## 4. Show errors when validating fields
+Comments and replies must not be in blank. That's why the contain the `validate :content, presence: true` sentence in their model definition. However, we can't show the error section like we used to do when submitting a blank contribution.
+
+***
