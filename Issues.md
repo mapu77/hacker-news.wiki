@@ -20,7 +20,34 @@ At some point our migrations stop working (on execute `heroku run rails db:migra
 ***
 We have to reset the database if we create our models from scratch. This must be done from the web because it can't be done from command on c9 and then execute the migrations
 
-## 4. Show errors when validating fields [Pending]
+## 4. Show errors when validating fields [Solved]
 Comments and replies must not be in blank. That's why the contain the `validate :content, presence: true` sentence in their model definition. However, we can't show the error section like we used to do when submitting a blank contribution.
 
 ***
+At the end, we decided to use the `required` parameter on forms to simplify the work.
+
+## 5. User authentication via api-key
+How does the api-key user authoritzation/authentication works on Ruby on Rails?
+
+***
+Finally, `apikey` is sent in the header of each request from Swagger. On rails code, we permit only the keys that are stored on the database. If the key don't exists for a user, rails renders a `Error 401: Unauthorized User`.
+
+# 6. Header problems with CORS
+Swagger requires to work with CORS due to its cross-origin calls.
+They said to add this code to our header's response:
+`Access-Control-Allow-Origin: editor.swagger.io`
+`Access-Control-Allow-Headers: Origin, X-Requested-With, Content-Type, Accept`
+
+We need a way not to replicate this in our code and have a function that adds this on every response.
+
+***
+In order to solve this, we included this method in our `application_controller.rb`:
+```
+  def cors_set_access_control_headers
+    headers['Access-Control-Allow-Origin'] = '*'
+    headers['Access-Control-Allow-Methods'] = '*'
+    headers['Access-Control-Max-Age'] = "1728000"
+  end
+```
+... and then we must include a `after_action` the top of every other controller so it is executed after every method in the controller.
+
