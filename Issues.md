@@ -26,13 +26,13 @@ Comments and replies must not be in blank. That's why the contain the `validate 
 ***
 At the end, we decided to use the `required` parameter on forms to simplify the work.
 
-## 5. User authentication via api-key
+## 5. User authentication via api-key [Solved]
 How does the api-key user authoritzation/authentication works on Ruby on Rails?
 
 ***
 Finally, `apikey` is sent in the header of each request from Swagger. On rails code, we permit only the keys that are stored on the database. If the key don't exists for a user, rails renders a `Error 401: Unauthorized User`.
 
-# 6. Header problems with CORS
+## 6. Header problems with CORS [Solved]
 Swagger requires to work with CORS due to its cross-origin calls.
 They said to add this code to our header's response:
 `Access-Control-Allow-Origin: editor.swagger.io`
@@ -51,3 +51,5 @@ In order to solve this, we included this method in our `application_controller.r
 ```
 ... and then we must include a `after_action` the top of every other controller so it is executed after every method in the controller.
 
+## 7. Google token changes [Pending]
+We use Google's token to grant access to our API, but this token changes every time the user logs in. Shall we think in changing it to an auto-generated and constant token? Or we can leave it this way, at least for the first version?
